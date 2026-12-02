@@ -15,12 +15,12 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// One medication (no database, data lives in the list while the app runs)
+
 class Medication {
   String name;
   String instruction;
   String time;
-  String status; // Taken or Upcoming
+  String status; 
   int pills;
 
   Medication(this.name, this.instruction, this.time, this.status, this.pills);
@@ -42,11 +42,11 @@ class _HomeState extends State<Home> {
     Medication('Vitamin D3 1000 IU', 'Take daily', '12:00 PM', 'Taken', 30),
   ];
 
-  // adherence score = doses taken / total doses
+  
   int dosesTaken = 47;
   int dosesTotal = 50;
 
-  // one card for one medication
+  
   Widget medCard(Medication m) {
     bool taken = m.status == 'Taken';
     return Container(
@@ -65,7 +65,7 @@ class _HomeState extends State<Home> {
           ]),
         ),
         Text(m.time),
-        // tapping the button marks the medication as taken
+       
         IconButton(
           icon: Icon(taken ? Icons.check_circle : Icons.circle_outlined, color: taken ? Colors.green : Colors.grey),
           onPressed: () {
@@ -87,7 +87,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     int score = dosesTaken * 100 ~/ dosesTotal;
 
-    // refill card shows only if a medication has 7 pills or less
+    
     Widget refillCard = const SizedBox(height: 10.0);
     for (Medication m in meds) {
       if (m.pills <= 7 && showRefill) {
